@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plénitude, 45 ans — Les Audios des Cœurs à Prendre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Raleway', Arial, sans-serif;
+    font-size: 13px;
+    background:#ede0f5;
+    color:#2d1a40;
+    line-height:1.6;
+  }
+  .topbar {
+    background:#0f1f3d;
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    font-family: 'Montserrat', Arial, sans-serif;
+  }
+  .topbar .brand { font-size:16px; letter-spacing:0.5px; }
+  .topbar .brand .coeur { color:#e0763a; }
+  .topbar .signature { font-size:9px; letter-spacing:1px; color:#9aa7c0; margin-top:4px; }
+  .topbar .tag-wrap { text-align:right; }
+  .topbar .tag { font-size:10px; letter-spacing:2px; color:#9aa7c0; }
+  .topbar .date { font-size:8px; letter-spacing:1px; color:#6f7d9c; margin-top:4px; }
+
+  .hero {
+    background:#152949;
+    color:#fff;
+    text-align:center;
+    padding:36px 20px 30px;
+  }
+  .hero .label {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size:10px;
+    letter-spacing:3px;
+    color:#e0763a;
+    margin-bottom:10px;
+  }
+  .hero h1 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight:500;
+    font-size:28px;
+    margin-bottom:8px;
+  }
+  .hero h1 .age { color:#e0a35a; font-style:italic; }
+  .hero .loc {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size:12px;
+    color:#b9c2d6;
+    margin-bottom:18px;
+  }
+  .chips { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .chip {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size:11px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    color:#dfe4ee;
+    padding:7px 16px;
+    border-radius:20px;
+  }
+  .hero .physique {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size:11px;
+    color:#ffffff;
+    font-style:italic;
+  }
+
+  .content {
+    max-width:650px;
+    margin:0 auto;
+    padding:40px 20px 20px;
+  }
+  .card {
+    background:#fff;
+    border-left:4px solid #e0763a;
+    border-radius:4px;
+    padding:22px 24px;
+    margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(45,26,64,0.06);
+  }
+  .card h2 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight:500;
+    font-size:15px;
+    color:#2d1a40;
+    margin-bottom:10px;
+  }
+  .card h2 em { color:#e0763a; font-style:italic; font-family: 'Raleway', Arial, sans-serif; font-weight:600; }
+  .card p { font-size:13px; color:#3a2a52; text-align:justify; }
+  .card p + p { margin-top:10px; }
+
+  .two-col { display:flex; gap:16px; }
+  .two-col .card { flex:1; }
+
+  .mots-label {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:#7a6b8f;
+    margin:18px 0 8px;
+  }
+  .mots-chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .mot {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size:12px;
+    padding:7px 14px;
+    border-radius:14px;
+    color:#fff;
+  }
+  .mot.lui { background:#1c2d4f; }
+  .mot.amour { background:#e0763a; }
+
+  .loisirs-chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .loisir {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size:12px;
+    border:1px solid #d9c8ea;
+    border-radius:14px;
+    padding:7px 14px;
+    color:#3a2a52;
+    background:#faf7fc;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .audio-block {
+    background:#152949;
+    color:#fff;
+    border-radius:6px;
+    padding:30px 24px;
+    text-align:center;
+    margin-bottom:20px;
+  }
+  .audio-block h3 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight:500;
+    font-size:18px;
+    margin-bottom:6px;
+  }
+  .audio-block h3 em { color:#e0a35a; font-style:italic; }
+  .audio-block .sub {
+    font-family: 'Raleway', Arial, sans-serif;
+    font-size:12px;
+    color:#b9c2d6;
+    margin-bottom:20px;
+  }
+  .audio-pending {
+    font-family: 'Raleway', Arial, sans-serif;
+    font-size:12px;
+    color:#dfe4ee;
+    background:rgba(255,255,255,0.06);
+    border:1px dashed rgba(255,255,255,0.3);
+    border-radius:6px;
+    padding:16px;
+  }
+
+  .audio-item { margin-bottom:22px; }
+  .audio-item:last-child { margin-bottom:0; }
+  .audio-caption {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size:11px;
+    letter-spacing:0.5px;
+    color:#e0a35a;
+    margin-bottom:8px;
+  }
+
+  .cta-wrap { text-align:center; margin-bottom:36px; }
+  .cta {
+    font-family: 'Montserrat', Arial, sans-serif;
+    display:inline-block;
+    background:#2fa96b;
+    color:#fff;
+    text-decoration:none;
+    font-size:13px;
+    padding:14px 28px;
+    border-radius:6px;
+  }
+
+  footer {
+    text-align:center;
+    font-family: 'Raleway', Arial, sans-serif;
+    font-size:10px;
+    color:#7a6b8f;
+    padding-bottom:30px;
+  }
+  footer p { margin-bottom:4px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="brand">Les <span class="coeur">Cœurs</span> Solitaires</div>
+    <div class="signature">Lili Karantez · Révélatrice de rencontres</div>
+  </div>
+  <div class="tag-wrap">
+    <div class="tag">AUDIOS DES CŒURS À PRENDRE</div>
+    <div class="date">30/07/2026</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="label">PORTRAIT MEMBRE</div>
+  <h1>Plénitude, <span class="age">45 ans</span></h1>
+  <div class="loc">Pays de Lorient · Morbihan</div>
+  <div class="chips">
+    <div class="chip">Non fumeur</div>
+    <div class="chip">Zone souhaitée : 50 km autour de Lorient et environs de Vannes</div>
+    <div class="chip">Cherche une femme, 35 à 50 ans</div>
+  </div>
+  <div class="physique">1,76 m · allure sportive · yeux marrons · peau halée</div>
+</div>
+
+<div class="content">
+
+  <div class="card">
+    <h2>Qui je <em>suis</em></h2>
+    <p>Homme célibataire, séparé depuis un peu plus de deux ans, sans enfant. Je suis nouvellement arrivé dans cette magnifique région depuis quelques mois. Je suis calme d'apparence, mais volcanique quand on me connaît.</p>
+  </div>
+
+  <div class="card">
+    <h2>Ce que je <em>cherche</em></h2>
+    <p>Je cherche à partager une relation simple, entière et passionnée avec une femme qui me plaise autant intellectuellement que physiquement, dans la joie, l'humour et la bonne humeur. Je crois au triptyque corps cœur et esprit. Leur alliance peut amener des instants intenses, où l'on peut se livrer totalement, sans filtre, en toute confiance dans une bulle magique.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Ce que j'<em>apporte</em></h2>
+      <p>J'apporte de l'humour, de l'ouverture d'esprit, des échanges enrichissants, de la passion, de l'entrain et la bonne humeur. Je suis réputé être une personne à l'écoute, de nature positive.</p>
+      <p>En contrepartie, j'apporte de l'exigence, qualité qui peut être également un défaut. Quand je me lance dans un projet ou une relation, j'ai tendance à m'investir totalement.</p>
+    </div>
+    <div class="card">
+      <h2>Mon petit <em>truc</em></h2>
+      <p>On ne me met pas dans une case. J'aime m'éloigner des codes sociétaux, pour avoir un avis extérieur, et parfois vivre autrement.</p>
+      <p>J'aime me dire qu'il n'y a pas qu'une voie, ou plus exactement, que la voie à suivre est celle qui nous rend heureux.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Mon <em>quotidien</em></h2>
+    <p>Au quotidien, je suis partagé entre une activité professionnelle assez chargée, mais je sais me libérer du temps pour les choses qui comptent vraiment, que je complète souvent par des activités sportives le soir.</p>
+    <p>Le week-end, je découvre les endroits magiques de la Bretagne ou plus simplement je passe des moments entre amis.</p>
+  </div>
+
+  <div class="mots-label">TROIS MOTS SUR LUI</div>
+  <div class="mots-chips">
+    <div class="mot lui">Intelligent</div>
+    <div class="mot lui">Drôle</div>
+    <div class="mot lui">Taquin</div>
+  </div>
+
+  <div class="mots-label">TROIS MOTS SUR L'AMOUR</div>
+  <div class="mots-chips">
+    <div class="mot amour">Passion</div>
+    <div class="mot amour">Partage</div>
+    <div class="mot amour">Confiance</div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h2>Passions & <em>loisirs</em></h2>
+    <div class="loisirs-chips">
+      <span class="loisir">🚴 Vélo</span>
+      <span class="loisir">🥾 Randonnée</span>
+      <span class="loisir">🎵 Musique</span>
+      <span class="loisir">✈️ Voyage</span>
+      <span class="loisir">🏃 Running & sport</span>
+      <span class="loisir">🎬 Cinéma</span>
+      <span class="loisir">🍷 Vins & dégustation</span>
+      <span class="loisir">🌿 Bien-être & nature</span>
+      <span class="loisir">🎤 Concerts</span>
+      <span class="loisir">✍️ Écriture</span>
+    </div>
+    <p>J'aime occuper mes temps libres pour vivre mes loisirs. Je pratique le sport pour le plaisir, et la compétition comme un challenge, un défi contre soi-même. Concernant les randonnées, la nature, le cinéma et autres divertissements, j'aime les vivre de manière intense et partagée, et revenir avec plein d'images en tête.</p>
+  </div>
+
+  <div class="audio-block">
+    <h3>Écoutez la <em>voix</em> de Plénitude</h3>
+    <div class="sub">Prenez le temps de l'écouter, avant de faire connaissance.</div>
+
+    <div class="audio-item">
+      <div class="audio-caption">BIENVENUE DANS L'UNIVERS DE PLÉNITUDE</div>
+      <audio controls style="width:100%; max-width:520px;">
+        <source src="https://res.cloudinary.com/ds50h8d1z/video/upload/v1785401951/Bertrand_Plenitude_Lorient_ko6uge.ogg" type="audio/ogg">
+        Votre navigateur ne supporte pas la lecture audio.
+      </audio>
+    </div>
+
+    <div class="audio-item">
+      <div class="audio-caption">MORBIHAN OU FINISTÈRE ? TELLE EST LA QUESTION</div>
+      <audio controls style="width:100%; max-width:520px;">
+        <source src="https://res.cloudinary.com/ds50h8d1z/video/upload/v1785491001/WhatsApp_Ptt_2026-07-31_at_11.34.28_olgd17.ogg" type="audio/ogg">
+        Votre navigateur ne supporte pas la lecture audio.
+      </audio>
+    </div>
+
+    <div class="audio-item">
+      <div class="audio-caption">POURQUOI LE CHOIX DU PSEUDO PLÉNITUDE ?</div>
+      <audio controls style="width:100%; max-width:520px;">
+        <source src="https://res.cloudinary.com/ds50h8d1z/video/upload/v1785507819/WhatsApp_Ptt_2026-07-31_at_11.50.44_izpfk6.ogg" type="audio/ogg">
+        Votre navigateur ne supporte pas la lecture audio.
+      </audio>
+    </div>
+
+    <div class="audio-item">
+      <div class="audio-caption">EST CE BIEN NÉCESSAIRE DE RENTRER DANS UNE CASE ?</div>
+      <audio controls style="width:100%; max-width:520px;">
+        <source src="https://res.cloudinary.com/ds50h8d1z/video/upload/v1785511765/WhatsApp_Ptt_2026-07-31_at_17.11.06_ajnjge.ogg" type="audio/ogg">
+        Votre navigateur ne supporte pas la lecture audio.
+      </audio>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a class="cta" href="https://yp.events/763bf960-b0c0-4805-8d9f-3a21beef846a/Mise-en-Relation-avec-PLENITUDE/ticketing?from=direct" target="_blank" rel="noopener">Je demande une mise en relation (service payant) auprès de Lili Karantez</a>
+  </div>
+
+  <footer>
+    <p>Lili Karantez® · Les Cœurs Solitaires · SIRET 40149331700069</p>
+    <p>Vos données nous sont confiées. Elles ne seront jamais vendues, jamais partagées.</p>
+    <p>©2026 Lili Karantez — Toute reproduction interdite, même partielle.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
